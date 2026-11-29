@@ -646,7 +646,7 @@ if (file_exists($laborRatesFile)) {
                 <?php else: ?>
                     <div style="margin-top:6px;font-size:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
                         <select id="custom-template-select"
-                                onchange="onTemplateSelectChange()"
+                                onchange="onTemplateSelectChange(); applyCustomTemplate();"
                                 style="flex:1;min-width:240px;padding:6px 10px;border:1px solid #86efac;border-radius:4px;background:#fff;font-size:13px;">
                             <?php foreach ($availableTemplates as $i => $tpl): ?>
                                 <option value="<?= htmlspecialchars($tpl['file']) ?>"
@@ -899,7 +899,7 @@ async function loadSimonTemplates() {
             if (badge) badge.textContent = '✅ ' + sel.value;
         }
 
-        const res = await fetch('api-templates.php?action=list');
+        const res = await fetch('api-templates.php?action=list&category=bathroom');
         const data = await res.json();
 
         if (
@@ -1014,6 +1014,11 @@ async function applyCustomTemplate() {
         return;
     }
 
+    console.trace('WHO CALLED applyCustomTemplate');
+    console.log('SELECT ELEMENT:', document.getElementById('custom-template-select'));
+    console.log('SELECT VALUE:', document.getElementById('custom-template-select')?.value);
+    console.log('ACTIVE TEMPLATE:', window.ACTIVE_TEMPLATE_FILE);
+
     const templateFile =
         document.getElementById('custom-template-select')?.value
         || window.ACTIVE_TEMPLATE_FILE
@@ -1042,40 +1047,23 @@ async function applyCustomTemplate() {
         const calcData =
             await calcRes.json();
 
-        window.DEBUG_CALC_DATA =
-            calcData;
+        window.DEBUG_CALC_DATA = calcData;
 
-        console.log(
-            'TEMPLATE CALCULATOR RESPONSE:',
-            calcData
-        );
+        console.log('TEMPLATE CALCULATOR RESPONSE:', calcData);
+        console.log('TEMPLATE FILE:', calcData.template_file);
+        console.log('ITEMS RETURNED:', calcData.items);
+        // console.log('FIRST 5 ITEMS:', calcData.items.slice(0,5));
+        console.log('FIRST 5 NAMES:', calcData.items.slice(0,5).map( i => i.name));
+        console.log('Using template file:', templateFile);                            
+        console.log('SIMON TEMPLATE ITEMS:', calcData.template_item_count);
+        console.log('FINAL MATERIAL COUNT:', calcData.final_item_count);
+        console.log('ALL ITEMS:', calcData.items);
+        console.log('ALL NAMES:', calcData.items.map(i => i.name));
+        console.log('SOURCES:', [...new Set(calcData.items.map(i => i.source))]);
+        console.log('TOTAL MATERIALS:', calcData.total_materials);
+        console.log('MATERIALS LIST HTML:', document.getElementById('materials-list').innerText);
 
-        console.log(
-            'TEMPLATE FILE:',
-            calcData.template_file
-        );
-
-        console.log(
-            'SIMON TEMPLATE ITEMS:',
-            calcData.template_item_count
-        );
-
-        console.log(
-            'FINAL MATERIAL COUNT:',
-            calcData.final_item_count
-        );
-
-        console.log(
-            'TOTAL MATERIALS:',
-            calcData.total_materials
-        );
-
-        if (
-          calcData.success &&
-          Array.isArray(
-              calcData.items
-          )
-      ) {
+        if (calcData.success && Array.isArray(calcData.items)) {
 
         const materialsList =
             document.getElementById(
@@ -1505,7 +1493,7 @@ function addMaterialsDivider(
 
 
 
-  function mergeMaterialIntoTable(desc, qty, unitPrice) {
+function mergeMaterialIntoTable(desc, qty, unitPrice) {
     const rows = document.querySelectorAll('#materials-list .quote-row');
     for (const row of rows) {
         const descInput = row.querySelector('.mat-desc');
@@ -1531,14 +1519,32 @@ function addMaterialsDivider(
 
 
 document.addEventListener('DOMContentLoaded', async () => {
+
     await loadSimonTemplates();
 
-    console.log('FORCING TEMPLATE CALCULATOR');
+    const sel = document.getElementById('custom-template-select');
+
+    if (!sel) return;
+
+    const saved = localStorage.getItem('selectedBathroomTemplate');
+
+    if (saved) {sel.value = saved;}
+
+    window.ACTIVE_TEMPLATE_FILE = sel.value;
+
+    onTemplateSelectChange();
     applyCustomTemplate();
 
-    console.log('DOM LOADED');
-    console.log('Current request:', new URLSearchParams(window.location.search).get('request_id'));
-}); 
+    sel.addEventListener('change', () => {
+
+        localStorage.setItem('selectedBathroomTemplate', sel.value);
+
+        window.ACTIVE_TEMPLATE_FILE = sel.value;
+
+        onTemplateSelectChange();
+        applyCustomTemplate();
+    });
+});
 
     // ==========================================
     // Return to Materials section after AI Prefill
@@ -1648,14 +1654,18 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 </script>
 <script>
-  function onTemplateSelectChange() {
+function onTemplateSelectChange() {
+
     const sel = document.getElementById('custom-template-select');
     const badge = document.getElementById('active-template-badge');
+
     if (sel && badge) {
-      badge.textContent = '✅ ' + sel.value;
+        badge.textContent = '✅ ' + sel.value;
     }
+
     window.ACTIVE_TEMPLATE_FILE = sel ? sel.value : null;
-  }
+    console.log('ACTIVE TEMPLATE UPDATED TO:', window.ACTIVE_TEMPLATE_FILE);
+}
 </script>
 </body>
 </html>

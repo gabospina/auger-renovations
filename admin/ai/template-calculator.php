@@ -111,19 +111,28 @@ $masterRecipe  = null;
 $template_file = 'NONE';
 
 // 2a. Explicit override from estimate-bathroom.php <select>
-$requestedFile = $_GET['template_file'] ?? '';
-if ($requestedFile !== '') {
-    $safe      = basename($requestedFile);
-    $candidate = $templatesDir . $safe;
+$templatesDir = __DIR__ . '/../data/templates/';
 
-    if (is_file($candidate)) {
-        $candidateRecipe = json_decode(file_get_contents($candidate), true);
-        if (
-            is_array($candidateRecipe) &&
-            !empty($candidateRecipe['items'])
-        ) {
-            $masterRecipe  = $candidateRecipe;
-            $template_file = $safe;
+$requestedFile = $_GET['template_file'] ?? '';
+
+if ($requestedFile !== '') {
+
+    $safe = basename($requestedFile);
+
+    foreach ($templateFiles as $file) {
+
+        if (basename($file) === $safe) {
+
+            $candidateRecipe = json_decode(file_get_contents($file), true);
+
+            if (is_array($candidateRecipe) && !empty($candidateRecipe['items'])) {
+
+                $masterRecipe  = $candidateRecipe;
+                $template_file = $safe;
+                error_log("TEMPLATE LOADED: " . $template_file);
+                error_log("REQUESTED TEMPLATE: " . $requestedFile);
+                break;
+            }
         }
     }
 }
@@ -603,6 +612,11 @@ foreach ($rawCalculatedItems as $item) {
         'pending'              => $item['pending'] ?? false
     ];
 }
+
+error_log("TEMPLATE FILE USED: " . $template_file);
+error_log("ITEM COUNT: " . count($calculatedItems));
+error_log("REQUESTED TEMPLATE: " . $requestedFile);
+error_log("LOADED TEMPLATE: " . $template_file);
 
 $pricePerSqft = ($floorSqft > 0)
     ? round($totalMaterialCost / $floorSqft, 2)
