@@ -150,186 +150,12 @@ if (!empty($firstQuote['client']['name'])) {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Historique des soumissions</title>
+<title>Historique du dossier</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/admin-estimator.css">
+<link rel="stylesheet" href="../assets/css/quote-history.css">
 
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
-<style>
-
-body{
-    font-family:-apple-system,Arial,sans-serif;
-    background:#f6f8fa;
-    margin:0;
-    padding:0;
-    color:#24292e;
-}
-
-.container{
-    max-width:1200px;
-    margin:0 auto;
-    padding:20px;
-}
-
-.header-bar{
-    margin-bottom:24px;
-}
-
-.card{
-    background:#fff;
-    border:1px solid #d0d7de;
-    border-radius:8px;
-    padding:24px;
-    margin-bottom:24px;
-}
-
-.card h2{
-    margin-top:0;
-    border-bottom:1px solid #eee;
-    padding-bottom:12px;
-}
-
-.info-card{
-    background:#e3f2fd;
-    border-left:4px solid #2196f3;
-    padding:16px 20px;
-    border-radius:8px;
-    margin-bottom:24px;
-    color:#0d47a1;
-}
-
-.stats{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
-    gap:16px;
-    margin-bottom:24px;
-}
-
-.stat{
-    background:#fff;
-    padding:20px;
-    border-radius:10px;
-    border-left:4px solid #ccc;
-    box-shadow:0 2px 8px rgba(0,0,0,.05);
-}
-
-.stat-value{
-    font-size:1.8rem;
-    font-weight:800;
-}
-
-.stat-label{
-    font-size:.82rem;
-    color:#666;
-    text-transform:uppercase;
-    font-weight:600;
-}
-
-.stat.active{
-    border-left-color:#10b981;
-}
-
-table{
-    width:100%;
-    border-collapse:collapse;
-}
-
-th{
-    background:#24292e;
-    color:white;
-    padding:12px;
-    text-align:left;
-}
-
-td{
-    padding:12px;
-    border-bottom:1px solid #eef1f5;
-}
-
-tr:hover td{
-    background:#f9fafb;
-}
-
-.badge{
-    display:inline-block;
-    padding:4px 10px;
-    border-radius:999px;
-    font-size:.72rem;
-    font-weight:700;
-}
-
-.badge-current{
-    background:#dbeafe;
-    color:#1d4ed8;
-}
-
-.badge-accepted{
-    background:#d1fae5;
-    color:#065f46;
-}
-
-.badge-superseded{
-    background:#fef3c7;
-    color:#92400e;
-}
-
-.btn{
-    display:inline-block;
-    padding:6px 14px;
-    border-radius:6px;
-    text-decoration:none;
-    font-weight:700;
-}
-
-.btn-secondary{
-    background:#6b7280;
-    color:white;
-}
-
-.btn-secondary:hover{
-    background:#4b5563;
-}
-
-code{
-    background:#f0f4fa;
-    padding:3px 6px;
-    border-radius:4px;
-}
-
-/* TOPBAR */
-
-.admin-topbar{
-    background:#111111;
-    color:white;
-    padding:14px 24px;
-    border-bottom:2px solid #d1b06a;
-}
-
-.admin-container{
-    max-width:1400px;
-    margin:0 auto;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-}
-
-.admin-title strong{
-    color:#d1b06a;
-}
-
-.btn-outline{
-    color:white;
-    text-decoration:none;
-    border:1px solid #555;
-    padding:6px 14px;
-    border-radius:4px;
-}
-
-.btn-outline:hover{
-    background:#333;
-}
-
-</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
 </head>
 <body>
@@ -345,19 +171,19 @@ code{
 
         <div style="display:flex;gap:8px;">
 
-            <a href="quote-audit.php" class="btn-outline">
+            <a href="quote-audit.php" class="btn btn-outline">
                 <i class="fa-solid fa-chart-column"></i>
                 Audit
             </a>
 
-            <a href="requests.php" class="btn-outline">
+            <a href="requests.php" class="btn btn-outline">
                 <i class="fa-solid fa-envelope-open-text"></i>
                 Demandes
             </a>
 
-            <a href="admin.php" class="btn-outline">
+            <a href="admin.php" class="btn btn-outline">
                 <i class="fa-solid fa-arrow-left"></i>
-                Tableau de bord
+                Retour au Tableau de bord
             </a>
 
         </div>
@@ -369,7 +195,7 @@ code{
 <div class="container">
 
     <div class="header-bar">
-        <h1>📜 Historique des soumissions</h1>
+        <h1>📜 Historique du dossier</h1>
     </div>
 
     <div class="info-card">

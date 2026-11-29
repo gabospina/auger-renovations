@@ -67,78 +67,13 @@ usort(
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Historique des soumissions</title>
+<title>Archives des soumissions</title>
+<link rel="stylesheet" href="../assets/css/quote-history-dashboard.css">
 
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
-<style>
-
-body{
-    font-family:-apple-system,Arial,sans-serif;
-    background:#f6f8fa;
-    margin:0;
-}
-
-.container{
-    max-width:1200px;
-    margin:0 auto;
-    padding:20px;
-}
-
-.card{
-    background:white;
-    border:1px solid #d0d7de;
-    border-radius:8px;
-    padding:24px;
-}
-
-table{
-    width:100%;
-    border-collapse:collapse;
-}
-
-th{
-    background:#24292e;
-    color:white;
-    padding:12px;
-    text-align:left;
-}
-
-td{
-    padding:12px;
-    border-bottom:1px solid #eef1f5;
-}
-
-.btn{
-    background:#6b7280;
-    color:white;
-    text-decoration:none;
-    padding:6px 12px;
-    border-radius:4px;
-}
-
-.admin-topbar{
-    background:#111;
-    color:white;
-    padding:14px 24px;
-    border-bottom:2px solid #d1b06a;
-}
-
-.admin-container{
-    max-width:1400px;
-    margin:0 auto;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-}
-
-</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
 </head>
-
 <body>
-
 <header class="admin-topbar">
 
     <div class="admin-container">
@@ -147,16 +82,12 @@ td{
             <strong style="color:#d1b06a;">
                 Auger Rénovation
             </strong>
-            — Historique des soumissions
+            — Archives des soumissions
         </div>
 
-        <a
-            href="admin.php"
-            style="color:white;text-decoration:none;">
-
-            ← Tableau de bord
-
-        </a>
+        <a href="admin.php" class="btn btn-dashboard"> <i class="fa-solid fa-arrow-left"></i>
+            Retour au Tableau de bord
+        </a> 
 
     </div>
 
@@ -166,7 +97,7 @@ td{
 
     <div class="card">
 
-        <h1>📜 Historique des soumissions</h1>
+        <h1>📜 Archives des soumissions</h1>
 
         <table>
 

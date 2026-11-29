@@ -1,3 +1,6 @@
 {
-    "markup_rate": 0.15
+    "markup_rate": 0.15,
+    "auto_sync_enabled": false,
+    "sync_day": "monday",
+    "sync_time": "06:00"
 }

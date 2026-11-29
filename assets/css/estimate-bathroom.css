@@ -1,0 +1,333 @@
+
+.invoice-container { background-color: #ffffff; padding: 30px; border: 1px solid #e1e4e8; border-radius: 8px; }
+.invoice-content { position: relative; z-index: 1; }
+
+/* ==================================================
+   TIER BUTTONS
+================================================== */
+.btn-tier { background-color: #ffffff; color: #374151; border: 1.5px solid #d1d5db; border-radius: 6px; font-weight: 600; font-size: 13px; cursor: pointer; transition: all 0.2s ease-in-out; }
+.btn-tier:hover { background-color: #f3f4f6; border-color: #9ca3af; color: #111827; }
+.btn-tier.active { background-color: #b45309 !important; color: #ffffff !important; border-color: #b45309 !important; box-shadow: 0 2px 6px rgba(180, 83, 9, 0.35) !important; }
+.btn-tier.active i { color: #ffffff !important; }
+
+/* ==================================================
+   LANGUAGE SWITCHER
+================================================== */
+.lang-switcher { display: flex; gap: 4px; background: rgba(255,255,255,0.1); padding: 3px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2); }
+.lang-btn { padding: 4px 10px; font-size: 12px; font-weight: 700; text-decoration: none; border-radius: 4px; color: #cbd5e1; }
+.lang-btn.active { background: #b45309; color: #fff; }
+
+
+/* ==================================================
+   MATERIALS SECTION
+================================================== */
+#add-material,
+#add-labor {
+  background: #e27145 !important;
+  color: #ffffff !important;
+  border: 1px solid #003366 !important;
+
+  font-family: "Segoe UI", Roboto, sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+
+  padding: 6px 12px !important;
+  border-radius: 4px !important;
+
+  width: auto !important;
+  min-width: 140px !important;
+  max-width: 140px !important;
+
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  white-space: nowrap !important;
+}
+
+
+#add-material:hover,
+#add-labor:hover {
+    background: #c95d33 !important;
+    color: #ffffff !important;
+    border-color: #003366 !important;
+}
+
+.materials-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.card-header-flex {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.calc-grid {
+  display: grid;
+  grid-template-columns: 1fr 50px 80px 80px 35px;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+/* ==================================================
+   DELETE BUTTONS
+================================================== */
+.row-delete {
+  border: none;
+  background: transparent;
+  color: #dc2626;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.row-delete:hover {
+  color: #991b1b;
+}
+
+.row-delete i {
+  font-size: 12px;
+}
+
+/* ==================================================
+   SUBTOTALS & TOTALS
+================================================== */
+.line-total {
+  font-weight: 600;
+  text-align: right;
+  font-size: 13px;
+}
+
+/* ==================================================
+   ACTION BUTTONS
+================================================== */
+/* Total de la soumission : Actualiser l'aperçu*/
+#generate-quote {
+    background: #e27145 !important;
+    color: #ffffff !important;
+    border: 1px solid #003366 !important;
+}
+
+#generate-quote:hover {
+    background: #c95d33 !important;
+    color: #ffffff !important;
+    border-color: #003366 !important;
+}
+
+/* Bordereau détaillé Imprimer soumission buttons */
+.admin-actions .btn-secondary,
+.admin-actions .btn-outline-dark {
+    background: #e27145 !important;
+    color: #ffffff !important;
+    border: 1px solid #003366 !important;
+}
+
+.admin-actions .btn-secondary:hover,
+.admin-actions .btn-outline-dark:hover {
+    background: #c95d33 !important;
+    color: #ffffff !important;
+    border-color: #003366 !important;
+}
+
+/* 2. Main-d'œuvre Total main-d'œuvre : */
+.section-subtotal {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin: 12px 0;
+  padding: 10px 0;
+
+  border-top: 2px solid #d1d5db;
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.section-subtotal strong {
+  font-weight: 600;
+}
+
+.summary-card {
+  background-color: #fbfbfb;
+  border: 1px solid #c9d2dc;
+}
+
+.summary-line {
+  display: flex;
+  justify-content: space-between;
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+.total-highlight {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #1a3d6f;
+}
+
+.admin-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.admin-actions .btn {
+  flex: 1;
+  text-align: center;
+}
+
+/* ==================================================
+   QUOTE PREVIEW
+================================================== */
+.quote-preview-box {
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  padding: 20px;
+  border-radius: 4px;
+}
+
+#generate-image-btn:hover {
+  background: #15803d !important;
+  color: #ffffff !important;
+}
+
+.materials-header h2 {
+  margin-bottom: 10px;
+}
+
+.material-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ==================================================
+   MATERIALS INPUTS
+================================================== */
+.mat-desc {
+  width: 100%;
+  min-width: 0;
+}
+
+.lab-desc {
+  width: 100%;
+}
+
+/* ==================================================
+   MATERIAL ROW STATES
+================================================== */
+/* Pending items — yellow highlight for items missing from catalog */
+.quote-row.row-pending {
+  background: #fff8e1 !important;
+  border-left: 3px solid #f59e0b;
+  padding-left: 8px !important;
+}
+.quote-row.row-pending .mat-desc,
+.quote-row.row-pending .mat-unit {
+  background: #fff8e1 !important;
+  color: #92400e;
+  font-weight: 600;
+}
+
+/* ==================================================
+   PRINT STYLES
+================================================== */
+@media print {
+    @page {
+    size: letter portrait;
+    margin: 8mm;
+    }
+
+    html, body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    }
+
+    /* Hide ALL page elements by default */
+    body * {
+    visibility: hidden !important;
+    display: none !important;
+    }
+
+    /* CASE A: Printing the Official Quote Preview */
+    body.print-quote-only #quote-preview,
+    body.print-quote-only #quote-preview * {
+    visibility: visible !important;
+    display: block !important;
+    }
+
+    body.print-quote-only #quote-preview table,
+    body.print-quote-only #quote-preview tr {
+    display: table !important;
+    width: 100% !important;
+    }
+    body.print-quote-only #quote-preview th,
+    body.print-quote-only #quote-preview td {
+    display: table-cell !important;
+    }
+    body.print-quote-only #quote-preview .totals-row,
+    body.print-quote-only #quote-preview .client-project-row {
+    display: flex !important;
+    }
+
+    body.print-quote-only #quote-preview {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    font-size: 12px !important;
+    }
+
+    /* CASE B: Printing the Detailed Worksheet (Bordereau détaillé) */
+    body.print-breakdown-only .admin-left-col,
+    body.print-breakdown-only .admin-right-col,
+    body.print-breakdown-only .admin-left-col *,
+    body.print-breakdown-only .admin-right-col * {
+    visibility: visible !important;
+    display: block !important;
+    }
+
+    body.print-breakdown-only .admin-right-col {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    }
+
+    /* Hide interactive buttons and suggested materials box when printing detailed view */
+    body.print-breakdown-only .admin-actions,
+    body.print-breakdown-only .materials-buttons,
+    body.print-breakdown-only .row-delete,
+    body.print-breakdown-only .admin-left-col,
+    body.print-breakdown-only article.card:has(h2:contains("Matériaux suggérés")),
+    body.print-breakdown-only article.card:has(h2:contains("Suggested Materials")) {
+    display: none !important;
+    }
+
+    /* General button suppressor */
+    button, .no-print {
+    display: none !important;
+    }
+}

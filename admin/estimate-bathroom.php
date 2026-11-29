@@ -246,6 +246,8 @@ foreach ($allClientSelections as $selection) {
   <link rel="stylesheet" href="../assets/css/style.css">
   <link rel="stylesheet" href="../assets/css/quote-bathroom-form.css">
   <link rel="stylesheet" href="../assets/css/admin-estimator.css">
+  <link rel="stylesheet" href="../assets/css/estimate-bathroom.css">
+
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <script>
   (function() {
@@ -304,7 +306,7 @@ if (file_exists($laborRatesFile)) {
   // Make your labor-rates.json available globally to your JavaScript files
   window.APP_LABOR_RATES = <?= json_encode($laborRates, JSON_UNESCAPED_UNICODE) ?>;
 </script>
-  <style>
+  <!-- <style>
     .invoice-container { background-color: #ffffff; padding: 30px; border: 1px solid #e1e4e8; border-radius: 8px; }
     .invoice-content { position: relative; z-index: 1; }
     .btn-tier { background-color: #ffffff; color: #374151; border: 1.5px solid #d1d5db; border-radius: 6px; font-weight: 600; font-size: 13px; cursor: pointer; transition: all 0.2s ease-in-out; }
@@ -401,7 +403,7 @@ if (file_exists($laborRatesFile)) {
         display: none !important;
       }
     }
-  </style>
+  </style> -->
 </head>
 <body class="admin-estimator-body">
 

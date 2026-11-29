@@ -1,3 +1,6 @@
+/* ==================================================
+   ADMIN LAYOUT
+================================================== */
 .admin-estimator-body {
   background-color: #f0f2f5;
   margin: 0;
@@ -28,6 +31,10 @@
 .admin-title strong {
   color: #d1b06a;
 }
+
+/* ==================================================
+   SHARED ADMIN BUTTONS
+================================================== */
 .btn.btn-outline {
   color: #003366;
   border: 1px solid #555;
@@ -45,12 +52,13 @@
   transition: background 0.15s, border-color 0.15s;
 }
 .btn.btn-outline:hover {
-  background: #eeeff0;
-  border-color: #d1b06a;
+  background: #c95d33;
+  border-color: #003366;
   color: #ffffff;
 }
 .btn.btn-outline i {
   color: inherit;
+  /* color: #003366; */
   font-size: 13px;
 }
 
@@ -66,6 +74,15 @@
     border-color: #003366;
 }
 
+.estimator-btn {
+    padding: 4px 10px;
+    font-size: 12px;
+    border-radius: 6px;
+}
+
+/* ==================================================
+   ADMIN BADGES
+================================================== */
 .badge-req {
   background: #d1b06a;
   color: #111111;
@@ -84,66 +101,6 @@
   margin: 20px auto;
 }
 
-/* 1. Materiaux -  */
-
-/* .calc-grid {
-  display: grid;
-  grid-template-columns: minmax(500px, 1fr) 55px 90px 90px 35px;
-  gap: 8px;
-  align-items: center;
-  margin-bottom: 8px;
-} */
-
-.line-total {
-  font-weight: 600;
-  text-align: right;
-  font-size: 13px;
-}
-
-.section-subtotal {
-  text-align: right;
-  margin-top: 10px;
-  font-size: 14px;
-  border-top: 1px dashed #dddddd;
-  padding-top: 8px;
-}
-
-.summary-card {
-  background-color: #fbfbfb;
-  border: 1px solid #c9d2dc;
-}
-
-.summary-line {
-  display: flex;
-  justify-content: space-between;
-  font-size: 15px;
-  margin-bottom: 6px;
-}
-
-.total-highlight {
-  font-size: 1.3rem;
-  font-weight: 700;
-  color: #1a3d6f;
-}
-
-.admin-actions {
-  display: flex;
-  gap: 12px;
-  margin-top: 16px;
-}
-
-.admin-actions .btn {
-  flex: 1;
-  text-align: center;
-}
-
-.quote-preview-box {
-  background: #ffffff;
-  border: 1px solid #e0e0e0;
-  padding: 20px;
-  border-radius: 4px;
-}
-
 .tag-pill {
   display: inline-block;
   background: #eef2f6;
@@ -154,130 +111,58 @@
   margin: 2px 4px 2px 0;
 }
 
-/* THESE BELOW BELONG TO THE ESTIMATE-BATHROOM.PHP  */
-
-/* DELETE LIGNE */
-.row-delete {
-  border: none;
-  background: transparent;
-  color: #dc2626;
-  cursor: pointer;
-  font-size: 14px;
-  padding: 0;
-  width: 32px;
-  height: 32px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
+/* ==================================================
+   SHARED ADMIN TABLES
+================================================== */
+/* Distribute table spacing nicely */
+table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    table-layout: auto;
 }
-
-.row-delete:hover {
-  color: #991b1b;
+table.data-table th, table.data-table td {
+    padding: 14px 18px;
+    border-bottom: 1px solid #e1e4e8;
+    font-size: 14px;
+    vertical-align: middle;
 }
-
-.row-delete i {
-  font-size: 12px;
+table.data-table th {
+    background-color: #f6f8fa;
+    font-weight: 700;
+    color: #24292e;
 }
-
-/* Lines and Buttons in Quote Form */
-
-.card-header-flex {
-  display: grid;
-  grid-template-columns: 220px 1fr;
-  align-items: center;
-  margin-bottom: 10px;
-}
-
-.calc-grid {
-  display: grid;
-  grid-template-columns: 1fr 50px 80px 80px 35px;
-  gap: 8px;
-  align-items: center;
-  margin-bottom: 8px;
-}
-
-.materials-header h2 {
-  margin-bottom: 10px;
-}
-
-.materials-buttons {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-}
-
-.material-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-#add-material,
-#add-labor {
-  background: #e27145 !important;
-  color: #ffffff !important;
-  border: 1px solid #003366 !important;
-
-  font-family: "Segoe UI", Roboto, sans-serif !important;
-  font-size: 13px !important;
-  font-weight: 600 !important;
-  line-height: 1.2 !important;
-
-  padding: 6px 12px !important;
-  border-radius: 4px !important;
-
-  width: auto !important;
-  min-width: 140px !important;
-  max-width: 140px !important;
-
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  white-space: nowrap !important;
+table.data-table tr:hover {
+    background-color: #fdfaf3;
 }
 
 
-#add-material:hover,
-#add-labor:hover {
-    background-color: #e27145;
-    color: #ffffff;
-    border-color: #003366;
+/* ==================================================
+   SHARED ADMIN LAYOUT OVERRIDES
+================================================== */
+/* Move it to admin-estimator.css ONLY if every admin page should be 98% wide. */
+main, .container, .admin-container {
+    max-width: 98% !important;
+    width: 100% !important;
+    margin: 20px auto;
+    padding: 0 15px;
+    box-sizing: border-box;
 }
 
-/* #add-labor {
-  width: auto !important;
-  justify-self: center;
-} */
-
-.estimator-btn {
-    padding: 4px 10px;
-    font-size: 12px;
-    border-radius: 6px;
+/* ==================================================
+   SHARED ADMIN HEADERS
+================================================== */
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
 }
 
-.mat-desc {
-  width: 100%;
-  min-width: 0;
-}
 
-.lab-desc {
-  width: 100%;
-}
-
-/* Pending items — yellow highlight for items missing from catalog */
-.quote-row.row-pending {
-  background: #fff8e1 !important;
-  border-left: 3px solid #f59e0b;
-  padding-left: 8px !important;
-}
-.quote-row.row-pending .mat-desc,
-.quote-row.row-pending .mat-unit {
-  background: #fff8e1 !important;
-  color: #92400e;
-  font-weight: 600;
-}
-
+/* ==================================================
+   RESPONSIVE
+================================================== */
 @media (max-width: 1024px) {
   .admin-grid {
     grid-template-columns: 1fr;

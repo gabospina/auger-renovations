@@ -215,8 +215,10 @@ function formatRenovationType($project)
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="../assets/css/style.css">
   <link rel="stylesheet" href="../assets/css/admin-estimator.css">
+  <link rel="stylesheet" href="../assets/css/requests.css">
+
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <style>
+  <!-- <style>
     .dashboard-header {
       display: flex;
       justify-content: space-between;
@@ -416,7 +418,7 @@ function formatRenovationType($project)
         font-weight:600;
         text-transform:uppercase;
     }
-  </style>
+  </style> -->
 </head>
 <body class="admin-estimator-body">
 
@@ -432,8 +434,8 @@ function formatRenovationType($project)
         <a href="admin-12345.php" class="btn btn-outline" style="color: #fff; border-color: #555; text-decoration: none; padding: 6px 14px; border-radius: 4px;">
           <i class="fa-solid fa-gear"></i> Paramètres
         </a>
-        <a href="admin.php" class="btn btn-outline" style="color: #fff; border-color: #555; text-decoration: none; padding: 6px 14px; border-radius: 4px; background: #444;">
-          <i class="fa-solid fa-arrow-left"></i> Retour au Tableau de bord
+        <a href="admin.php" class="btn btn-dashboard"> <i class="fa-solid fa-arrow-left"></i>
+            Retour au Tableau de bord
         </a>
       </div>
     </div>
